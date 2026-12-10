@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بلاك نت للتجارة العامة – اطلب عبر واتساب</title>
+<meta name="description" content="بلاك نت للتجارة العامة ذ.م.م – هواتف، إكسسوارات، كاميرات مراقبة، أجهزة منزل ذكي، لابتوبات، طابعات وشبكات. منطقة النود بالقرب من بوادي مول. اطلب مباشرة عبر واتساب.">
+<meta name="theme-color" content="#141A3D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141A3D'/%3E%3Crect x='20' y='12' width='24' height='40' rx='5' fill='none' stroke='white' stroke-width='3.5'/%3E%3Ccircle cx='32' cy='31' r='7' fill='white'/%3E%3Ctext x='32' y='35' font-size='10' font-weight='900' text-anchor='middle' fill='%23141A3D' font-family='Arial'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --bg:#F3F5FB; --card:#FFFFFF; --line:#DCE1EF; --ink:#111633; --muted:#5E6685;
+  --navy:#141A3D; --navy2:#232C63; --pill:#ECEFF8; --pill-line:#D3D9EC; --green:#25A85A; --green-d:#1E8C4A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:calc(86px + env(safe-area-inset-top,0px))}
+body{font-family:"Cairo",system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:env(safe-area-inset-bottom,0px);-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+
+/* header */
+.hero{background:var(--navy);color:#fff;padding:calc(22px + env(safe-area-inset-top,0px)) 18px 0;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% -20% auto;height:120%;background:radial-gradient(closest-side,rgba(91,110,220,.28),transparent);pointer-events:none}
+.logo{width:96px;height:96px;margin:0 auto 4px;position:relative}
+.hero h1{font-family:Arial,"Helvetica Neue",sans-serif;font-size:34px;font-weight:400;letter-spacing:1px;line-height:1.1;position:relative}
+.hero h1 b{font-weight:900}
+.hero .en{font-family:Arial,"Helvetica Neue",sans-serif;font-size:13px;letter-spacing:1.5px;opacity:.85;margin-top:4px;position:relative}
+.hero .ar{font-size:17px;font-weight:800;margin-top:6px;position:relative}
+.slogan{display:inline-block;margin:16px auto 0;background:#fff;color:var(--navy);font-family:Arial,sans-serif;font-weight:700;font-size:14px;
+  padding:9px 26px;border-radius:999px 999px 0 0;position:relative}
+.info{background:#fff;border-bottom:1.5px solid var(--line);padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.info span{font-size:12.5px;font-weight:800;color:var(--navy);background:var(--pill);border:1.5px solid var(--pill-line);border-radius:999px;padding:4px 12px}
+
+/* sticky tabs */
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1.5px solid var(--line);
+  padding:12px 0 12px;padding-top:calc(12px + env(safe-area-inset-top,0px))}
+.bar-in{display:flex;align-items:center;gap:10px;padding:0 14px}
+.tabs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;flex:1;scroll-behavior:smooth}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:800;font-size:15px;
+  padding:9px 20px;border-radius:999px;white-space:nowrap}
+.tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.sbtn{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center}
+.sbtn svg{width:22px;height:22px}
+.search{display:none;padding:10px 14px 0}
+.search.show{display:block}
+.search input{width:100%;font:inherit;font-size:16px;font-weight:700;padding:11px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);outline:none}
+.search input:focus{border-color:var(--navy)}
+
+/* sections */
+main{max-width:980px;margin:0 auto;padding:6px 14px 40px}
+.sec{padding-top:22px}
+.sec-h{display:flex;align-items:center;gap:14px;margin:4px 4px 16px}
+.sec-h h2{font-size:27px;font-weight:900;white-space:nowrap}
+.sec-h i{flex:1;height:3px;border-radius:3px;background:linear-gradient(to left,var(--navy),rgba(20,26,61,0))}
+.note{font-size:13px;font-weight:700;color:var(--muted);margin:-8px 6px 14px}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:1/1;background:radial-gradient(circle at 30% 25%,var(--navy2),var(--navy) 70%);display:grid;place-items:center;position:relative}
+.ph .em{font-size:68px;line-height:1;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.ph .br{position:absolute;bottom:10px;inset-inline-start:10px;font-size:11px;font-weight:800;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:2px 10px;font-family:Arial,sans-serif;letter-spacing:.3px}
+.ph .tag{position:absolute;top:10px;inset-inline-end:10px;font-size:11.5px;font-weight:900;color:var(--navy);background:#fff;border-radius:999px;padding:2px 10px}
+.card .bd{padding:12px 12px 14px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:16.5px;font-weight:900;line-height:1.45;margin-bottom:8px}
+.desc{font-size:12px;font-weight:700;color:var(--muted);margin:-4px 0 8px;line-height:1.5}
+.prices{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.price{border:1.5px solid var(--pill-line);background:var(--pill);border-radius:12px;padding:5px 12px;font-size:15px;font-weight:900;color:var(--ink);display:inline-flex;align-items:baseline;gap:5px}
+.price small{font-size:12px;font-weight:700}
+.price s{font-size:12px;color:var(--muted);font-weight:700}
+button.price{cursor:pointer}
+button.price.sel{background:var(--navy);border-color:var(--navy);color:#fff}
+button.price.sel s{color:#c9d0ee}
+.acts{display:flex;gap:8px;margin-top:auto}
+.wa{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#fff;border:0;border-radius:14px;
+  font-size:17px;font-weight:900;padding:10px 6px;text-decoration:none}
+.wa:active{background:var(--green-d)}
+.wa svg{width:22px;height:22px;fill:#fff}
+.call{flex:none;width:50px;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:14px;background:#fff;text-decoration:none}
+.call svg{width:21px;height:21px}
+
+.list{background:#fff;border:1.5px solid var(--line);border-radius:22px;overflow:hidden}
+.row{display:flex;align-items:center;gap:10px;padding:12px 14px;border-top:1.5px solid var(--line)}
+.row:first-child{border-top:0}
+.row .nm{flex:1;min-width:0}
+.row h3{font-size:15.5px;font-weight:800;line-height:1.4}
+.row .prices{margin:4px 0 0}
+.row .price{font-size:13.5px;padding:3px 10px}
+.row .wa{flex:none;font-size:14px;padding:8px 12px;border-radius:12px}
+.row .wa svg{width:18px;height:18px}
+.row .call{width:40px;height:38px;border-radius:12px}
+.row .call svg{width:18px;height:18px}
+
+.empty{display:none;text-align:center;font-weight:800;color:var(--muted);padding:40px 10px}
+
+/* contact card */
+.ct{max-width:980px;margin:0 auto;padding:0 14px}
+.ct-in{background:var(--navy);color:#fff;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.ct-in h3{font-size:18px;font-weight:900}
+.ct-in h3 small{font-size:12.5px;font-weight:700;opacity:.75;margin-inline-start:6px}
+.ct-row{display:flex;flex-wrap:wrap;gap:8px}
+.ct-row a{flex:1;min-width:140px;text-align:center;text-decoration:none;font-weight:900;font-size:15px;border-radius:14px;padding:10px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.25);color:#fff}
+.ct-row a.w{background:var(--green);border-color:var(--green)}
+.ct-in p{font-size:13.5px;font-weight:700;opacity:.88;line-height:1.8}
+.demo{font-size:12px;font-weight:700;color:var(--muted);text-align:center;margin-top:12px}
+footer{text-align:center;padding:22px 16px 34px;font-size:14px;font-weight:700;color:var(--muted);line-height:1.9}
+footer a{color:var(--navy);text-decoration:none;font-weight:900}
+
+/* ===== نافذة الطلب ===== */
+.ov{position:fixed;inset:0;background:rgba(17,22,51,.5);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.hide{display:none!important}
+.sh{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+@media(min-width:640px){.ov{align-items:center}.sh{border-radius:24px}}
+.sh-top{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.sh-top .ic{width:64px;height:64px;border-radius:14px;background:radial-gradient(circle at 30% 25%,var(--navy2),var(--navy) 70%);display:grid;place-items:center;font-size:34px;flex:none}
+.sh-top h3{font-size:18px;font-weight:900;line-height:1.4}
+.sh-top p{font-size:14px;font-weight:800;color:var(--navy2)}
+.sh-x{margin-inline-start:auto;align-self:flex-start;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:18px;font-weight:900;color:var(--ink);flex:none}
+.lbl{display:block;font-size:14px;font-weight:900;margin:14px 0 7px}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.qty button{width:44px;height:42px;border:0;background:var(--pill);font-size:22px;font-weight:900;color:var(--ink)}
+.qty span{min-width:46px;text-align:center;font-size:18px;font-weight:900}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.types button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 4px;font-size:14px;font-weight:900;color:var(--ink);line-height:1.5}
+.types button b{display:block;font-size:22px}
+.types button.on{border-color:var(--navy);background:var(--pill);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.sh input,.sh select,.sh textarea{width:100%;font:inherit;font-size:15px;font-weight:700;padding:10px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none}
+.sh input:focus,.sh select:focus,.sh textarea:focus{border-color:var(--navy)}
+.sh textarea{min-height:58px;resize:vertical}
+.loc{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px dashed var(--navy);background:#fff;color:var(--navy);border-radius:14px;padding:11px;font-size:15px;font-weight:900}
+.loc.ok{border-style:solid;background:#EAF7EF;border-color:var(--green);color:var(--green-d)}
+.tip{font-size:12.5px;font-weight:700;color:var(--muted);margin-top:6px;line-height:1.7}
+.send{width:100%;margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#fff;border:0;border-radius:16px;font-size:18px;font-weight:900;padding:13px}
+.send svg{width:24px;height:24px;fill:#fff}
+.err2{color:#C0392B;font-size:13px;font-weight:800;margin-top:8px;min-height:18px}
+:focus-visible{outline:3px solid var(--navy2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.tabs{scroll-behavior:auto}}
+/* ===== اللغات ===== */
+.langs{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));inset-inline-end:12px;display:flex;gap:4px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px;z-index:2}
+.langs button{border:0;background:transparent;color:#fff;font-weight:800;font-size:13px;padding:4px 11px;border-radius:999px;line-height:1.6}
+.langs button.on{background:#fff;color:var(--navy)}
+.langs button[data-l="ur"]{font-family:"Noto Nastaliq Urdu","Cairo",serif;font-size:12px;line-height:1.9}
+.hero{padding-top:calc(52px + env(safe-area-inset-top,0px))}
+[dir=ltr] .sec-h i{background:linear-gradient(to right,var(--navy),rgba(20,26,61,0))}
+html[lang=ur] body{font-family:"Noto Nastaliq Urdu","Cairo",serif}
+html[lang=ur] .sec-h h2{font-size:23px;line-height:2.2}
+html[lang=ur] .tab{font-size:14px;line-height:2;padding:5px 18px}
+html[lang=ur] .card h3{font-size:14.5px;line-height:2.1}
+html[lang=ur] .row h3{font-size:14px;line-height:2.1}
+html[lang=ur] .wa,html[lang=ur] .send{font-size:15px;line-height:2}
+html[lang=ur] .info span,html[lang=ur] .desc,html[lang=ur] .note,html[lang=ur] .tip{line-height:2.2}
+html[lang=ur] .price{line-height:1.9}
+html[lang=ur] .hero .ar{font-family:"Cairo",sans-serif}
+html[lang=ur] .sh-top .ic,html[lang=ur] .qty,html[lang=ur] .ph .em,html[lang=ur] .types b{font-family:"Cairo",sans-serif;line-height:1}
+html[lang=ur] .qty button{line-height:1}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="langs" id="langs" role="group" aria-label="Language">
+    <button data-l="ar" lang="ar">عربي</button><button data-l="en" lang="en">EN</button><button data-l="ur" lang="ur">اردو</button>
+  </div>
+  <svg class="logo" viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Black Net" role="img">
+    <path d="M20 66V56a30 30 0 0 1 52-20"/>
+    <rect x="13" y="62" width="11" height="20" rx="5"/>
+    <rect x="34" y="40" width="42" height="72" rx="8"/>
+    <path d="M50 47h10"/>
+    <circle cx="55" cy="104" r="1.6" fill="#fff"/>
+    <circle cx="55" cy="74" r="12" fill="#fff"/>
+    <text x="55" y="80.5" font-family="Arial,sans-serif" font-size="17" font-weight="900" fill="#141A3D" stroke="none" text-anchor="middle">B</text>
+    <g transform="rotate(18 92 30)"><rect x="70" y="20" width="40" height="18" rx="6"/><circle cx="102" cy="29" r="4"/></g>
+    <path d="M84 46l-2 10h-6"/>
+  </svg>
+  <h1 dir="ltr">BLACK <b>NET</b></h1>
+  <p class="en" dir="ltr">GENERAL TRADING LLC.</p>
+  <p class="ar" lang="ar" dir="rtl">بلاك نت – للتجارة العامة ذ.م.م.</p>
+  <span class="slogan" dir="ltr">Powering Your Digital Life</span>
+</header>
+<div class="info" id="info"></div>
+
+<div class="bar">
+  <div class="bar-in">
+    <nav class="tabs" id="tabs"></nav>
+    <button class="sbtn" id="sbtn" data-a="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#111633" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+    </button>
+  </div>
+  <div class="search" id="search"><input id="q" type="search" data-p="searchPh" autocomplete="off"></div>
+</div>
+
+<main id="menu"></main>
+<p class="empty" id="empty" data-t="empty"></p>
+
+<section class="ct">
+  <div class="ct-in">
+    <h3><span data-t="person"></span><small data-t="role"></small></h3>
+    <div class="ct-row">
+      <a class="w" id="waMain" href="#" target="_blank" rel="noopener"><span data-t="waOrders"></span> · <span dir="ltr">056 834 7736</span></a>
+    </div>
+    <div class="ct-row">
+      <a href="tel:+971558275520" dir="ltr">+971 55 827 5520</a>
+      <a href="tel:+971529522216" dir="ltr">+971 52 952 2216</a>
+    </div>
+    <p>📍 <span data-t="addr"></span><br>📱 <span data-t="line1"></span><br>🖨️ <span data-t="line2"></span></p>
+  </div>
+  <p class="demo" data-t="demo"></p>
+</section>
+
+<footer>
+  <span data-t="foot"></span><br>
+  <a href="tel:0568347736">0568347736</a> · <a href="tel:+971558275520" dir="ltr">055 827 5520</a> · <a href="tel:+971529522216" dir="ltr">052 952 2216</a><br>
+  Black Net General Trading LLC · <span data-t="addrShort"></span>
+</footer>
+
+<div class="ov hide" id="ov">
+  <div class="sh" role="dialog" aria-modal="true" aria-labelledby="oName">
+    <div class="sh-top"><span class="ic" id="oIc"></span><div><h3 id="oName"></h3><p id="oPrice"></p></div><button class="sh-x" id="oX" data-a="close">✕</button></div>
+    <span class="lbl" data-t="qty"></span>
+    <div class="qty" dir="ltr"><button type="button" id="qMinus" aria-label="-">−</button><span id="qVal">1</span><button type="button" id="qPlus" aria-label="+">+</button></div>
+    <span class="lbl" data-t="method"></span>
+    <div class="types" id="types">
+      <button type="button" data-t2="pickup"><b>🏬</b><span data-t="tPickup"></span></button>
+      <button type="button" data-t2="delivery"><b>🚚</b><span data-t="tDelivery"></span></button>
+      <button type="button" data-t2="install"><b>🛠️</b><span data-t="tInstall"></span></button>
+    </div>
+    <div id="fPickup" class="hide">
+      <label class="lbl" for="pTime" data-t="pickTime"></label>
+      <select id="pTime"></select>
+    </div>
+    <div id="fLoc" class="hide">
+      <span class="lbl" data-t="locLbl"></span>
+      <button type="button" class="loc" id="locBtn"></button>
+      <p class="tip" id="locTip"></p>
+      <label class="lbl" for="dAddr" data-t="addrLbl"></label><input id="dAddr" data-p="addrPh">
+    </div>
+    <div id="fInst" class="hide">
+      <label class="lbl" for="iTime" data-t="techTime"></label>
+      <select id="iTime"></select>
+    </div>
+    <label class="lbl" for="cName" data-t="name"></label>
+    <input id="cName" autocomplete="name" data-p="namePh">
+    <label class="lbl" for="cNote" data-t="notes"></label>
+    <textarea id="cNote" data-p="notesPh"></textarea>
+    <p class="err2" id="oErr"></p>
+    <button class="send" id="oSend"></button>
+  </div>
+</div>
+
+<script>
+/* ===================== إعدادات بلاك نت =====================
+   رقم الواتساب: بدون صفر البداية ومع مفتاح الدولة 971
+   ============================================================ */
+window.CONFIG = {
+  WHATSAPP: "971568347736",
+  CALL: "0568347736",
+  SHOP_LAT: 24.160075,   // تقريبي – بالقرب من بوادي مول
+  SHOP_LNG: 55.825521
+};
+
+/* ===== نصوص الواجهة: عربي / English / اردو ===== */
+window.T = {
+ ar:{title:"بلاك نت للتجارة العامة – اطلب عبر واتساب",
+  info:["📱 هواتف وإكسسوارات","📷 كاميرات مراقبة","🏠 منزل ذكي","💻 لابتوبات وكمبيوترات ألعاب","🖨️ طابعات وماسحات","📶 شبكات"],
+  search:"بحث",close:"إغلاق",searchPh:"ابحث عن منتج…",empty:"ما لقينا منتج بهذا الاسم",
+  person:"سجاد أنور",role:"Sajjad Anwar · مدير المشتريات",waOrders:"واتساب الطلبات",
+  addr:"منطقة النود، بالقرب من بوادي مول – الإمارات العربية المتحدة",addrShort:"منطقة النود – بالقرب من بوادي مول",
+  line1:"هواتف، إكسسوارات، كاميرات مراقبة، أجهزة المنزل الذكي",line2:"معدات مكتبية، طابعات، ماسحات، كمبيوترات ألعاب، لابتوبات، شبكات",
+  demo:"* الأسعار المعروضة تجريبية وقابلة للتغيير – تأكد من السعر النهائي عبر واتساب",foot:"للطلب والاستفسار",
+  cur:"درهم",order:"اطلب",call:"اتصال",offer:"عرض",
+  qty:"الكمية",method:"طريقة الاستلام",tPickup:"من المحل",tDelivery:"توصيل",tInstall:"توصيل + تركيب",
+  pickTime:"وقت الاستلام",pickOpts:["بأقرب وقت","بعد ساعة","بعد ساعتين","اليوم مساءً","بكرة"],
+  locLbl:"موقع التوصيل (مطلوب)",locShare:"📍 مشاركة موقعي",locWait:"جاري تحديد موقعك…",locOk:"✓ تم تحديد موقعك · يبعد {d} كم عن المحل",
+  tipDel:"نستخدم موقعك عشان يوصل المندوب للمكان الصحيح.",tipInst:"نستخدم موقعك عشان يوصل الفني للمكان الصحيح.",
+  addrLbl:"تفاصيل العنوان (اختياري)",addrPh:"المنطقة، الشارع، رقم الفيلا أو البناية",
+  techTime:"الوقت المناسب للفني",techOpts:["صباحاً (9 – 12)","ظهراً (12 – 4)","مساءً (4 – 9)"],
+  name:"الاسم",namePh:"اسمك",notes:"ملاحظات (اختياري)",notesPh:"مثال: اللون الأسود، أحتاج فاتورة باسم شركة…",send:"أرسل الطلب عبر واتساب",
+  eGeo:"جهازك ما يدعم تحديد الموقع",ePerm:"لازم تسمح للمتصفح بالوصول لموقعك من الإعدادات",eFail:"ما قدرنا نحدد موقعك، حاول مرة ثانية",eLoc:"للتوصيل لازم تشارك موقعك أو تكتب العنوان",
+  mHi:"السلام عليكم، طلب جديد من موقع بلاك نت",mSec:"القسم",mQty:"الكمية",mName:"الاسم",mPick:"وقت الاستلام",mTech:"وقت الفني",mLoc:"الموقع",mAddr:"العنوان",mNote:"ملاحظات",mLang:"",
+  types:{pickup:"🏬 استلام من المحل",delivery:"🚚 توصيل",install:"🛠️ توصيل + تركيب"},inq:"السلام عليكم، عندي استفسار عن منتجات بلاك نت"},
+ en:{title:"Black Net General Trading – Order on WhatsApp",
+  info:["📱 Phones & Accessories","📷 CCTV Cameras","🏠 Smart Home","💻 Laptops & Gaming PCs","🖨️ Printers & Scanners","📶 Networking"],
+  search:"Search",close:"Close",searchPh:"Search for a product…",empty:"No products found with that name",
+  person:"Sajjad Anwar",role:"Purchase Manager",waOrders:"WhatsApp Orders",
+  addr:"Al Noud Area, Near Bawadi Mall – United Arab Emirates",addrShort:"Al Noud Area – Near Bawadi Mall",
+  line1:"Mobile Phones, Accessories, CCTV Cameras, Smart Home Devices",line2:"Office Equipment, Printers, Scanners, Gaming PCs, Laptops, Networking",
+  demo:"* Prices shown are sample prices and may change – confirm the final price on WhatsApp",foot:"For orders & enquiries",
+  cur:"AED",order:"Order",call:"Call",offer:"Offer",
+  qty:"Quantity",method:"How would you like it?",tPickup:"Store pickup",tDelivery:"Delivery",tInstall:"Delivery + Install",
+  pickTime:"Pickup time",pickOpts:["As soon as possible","In 1 hour","In 2 hours","This evening","Tomorrow"],
+  locLbl:"Delivery location (required)",locShare:"📍 Share my location",locWait:"Getting your location…",locOk:"✓ Location set · {d} km from the shop",
+  tipDel:"We use your location so the driver reaches the right place.",tipInst:"We use your location so the technician reaches the right place.",
+  addrLbl:"Address details (optional)",addrPh:"Area, street, villa or building number",
+  techTime:"Preferred technician time",techOpts:["Morning (9 – 12)","Afternoon (12 – 4)","Evening (4 – 9)"],
+  name:"Name",namePh:"Your name",notes:"Notes (optional)",notesPh:"e.g. black colour, need a company invoice…",send:"Send order on WhatsApp",
+  eGeo:"Your device does not support location",ePerm:"Please allow location access in your browser settings",eFail:"Couldn't get your location, please try again",eLoc:"For delivery, share your location or write your address",
+  mHi:"Hello, new order from the Black Net website",mSec:"Category",mQty:"Quantity",mName:"Name",mPick:"Pickup time",mTech:"Technician time",mLoc:"Location",mAddr:"Address",mNote:"Notes",mLang:"🌐 Customer language: English",
+  types:{pickup:"🏬 Store pickup",delivery:"🚚 Delivery",install:"🛠️ Delivery + Install"},inq:"Hello, I have a question about Black Net products"},
+ ur:{title:"بلیک نیٹ جنرل ٹریڈنگ – واٹس ایپ پر آرڈر کریں",
+  info:["📱 موبائل اور ایکسیسریز","📷 سی سی ٹی وی کیمرے","🏠 اسمارٹ ہوم","💻 لیپ ٹاپ اور گیمنگ پی سی","🖨️ پرنٹرز اور اسکینرز","📶 نیٹ ورکنگ"],
+  search:"تلاش",close:"بند کریں",searchPh:"پروڈکٹ تلاش کریں…",empty:"اس نام کا کوئی پروڈکٹ نہیں ملا",
+  person:"سجاد انور",role:"Sajjad Anwar · پرچیز مینیجر",waOrders:"واٹس ایپ آرڈرز",
+  addr:"النود ایریا، بوادی مال کے قریب – متحدہ عرب امارات",addrShort:"النود ایریا – بوادی مال کے قریب",
+  line1:"موبائل فونز، ایکسیسریز، سی سی ٹی وی کیمرے، اسمارٹ ہوم ڈیوائسز",line2:"آفس کا سامان، پرنٹرز، اسکینرز، گیمنگ پی سی، لیپ ٹاپس، نیٹ ورکنگ",
+  demo:"* دکھائی گئی قیمتیں نمونہ ہیں اور تبدیل ہو سکتی ہیں – حتمی قیمت واٹس ایپ پر معلوم کریں",foot:"آرڈر اور معلومات کے لیے",
+  cur:"درہم",order:"آرڈر",call:"کال",offer:"آفر",
+  qty:"تعداد",method:"وصولی کا طریقہ",tPickup:"دکان سے",tDelivery:"ڈیلیوری",tInstall:"ڈیلیوری + انسٹالیشن",
+  pickTime:"وصولی کا وقت",pickOpts:["جتنا جلدی ہو سکے","ایک گھنٹے بعد","دو گھنٹے بعد","آج شام","کل"],
+  locLbl:"ڈیلیوری کی جگہ (ضروری)",locShare:"📍 اپنی لوکیشن بھیجیں",locWait:"آپ کی لوکیشن معلوم کی جا رہی ہے…",locOk:"✓ لوکیشن مل گئی · دکان سے {d} کلومیٹر",
+  tipDel:"ہم آپ کی لوکیشن اس لیے لیتے ہیں تاکہ ڈرائیور صحیح جگہ پہنچے۔",tipInst:"ہم آپ کی لوکیشن اس لیے لیتے ہیں تاکہ ٹیکنیشن صحیح جگہ پہنچے۔",
+  addrLbl:"پتے کی تفصیل (اختیاری)",addrPh:"علاقہ، گلی، ولا یا بلڈنگ نمبر",
+  techTime:"ٹیکنیشن کے لیے مناسب وقت",techOpts:["صبح (9 – 12)","دوپہر (12 – 4)","شام (4 – 9)"],
+  name:"نام",namePh:"آپ کا نام",notes:"نوٹس (اختیاری)",notesPh:"مثلاً: کالا رنگ، کمپنی کے نام پر بل چاہیے…",send:"واٹس ایپ پر آرڈر بھیجیں",
+  eGeo:"آپ کا ڈیوائس لوکیشن کو سپورٹ نہیں کرتا",ePerm:"براہ کرم براؤزر کی سیٹنگز میں لوکیشن کی اجازت دیں",eFail:"لوکیشن معلوم نہیں ہو سکی، دوبارہ کوشش کریں",eLoc:"ڈیلیوری کے لیے اپنی لوکیشن بھیجیں یا پتہ لکھیں",
+  mHi:"السلام علیکم، بلیک نیٹ ویب سائٹ سے نیا آرڈر",mSec:"کیٹیگری",mQty:"تعداد",mName:"نام",mPick:"وصولی کا وقت",mTech:"ٹیکنیشن کا وقت",mLoc:"لوکیشن",mAddr:"پتہ",mNote:"نوٹس",mLang:"🌐 Customer language: Urdu",
+  types:{pickup:"🏬 دکان سے وصولی",delivery:"🚚 ڈیلیوری",install:"🛠️ ڈیلیوری + انسٹالیشن"},inq:"السلام علیکم، مجھے بلیک نیٹ کی پروڈکٹس کے بارے میں معلومات چاہیے"}
+};
+
+/* ===== المنيو (أسعار تجريبية بالدرهم) – الأسماء: [عربي, English, اردو] ===== */
+window.MENU = [
+ {id:"offers", t:["العروض","Offers","آفرز"], items:[
+  {n:["باقة كاميرات مراقبة 4 كاميرات + جهاز تسجيل","4-Camera CCTV Kit + NVR Recorder","4 کیمروں کا سی سی ٹی وی پیکج + ریکارڈر"], p:1299, old:1599, e:"📹", b:"VIGI", tag:1,
+   d:["شاملة هارديسك 1 تيرا والتركيب داخل العين","Includes 1TB hard disk & installation in Al Ain","1TB ہارڈ ڈسک اور العین میں انسٹالیشن شامل"]},
+  {n:["باقة منزل ذكي (2 بلج + 2 لمبة + كاميرا)","Smart Home Bundle (2 plugs + 2 bulbs + camera)","اسمارٹ ہوم پیکج (2 پلگ + 2 بلب + کیمرہ)"], p:349, old:445, e:"🏠", b:"Tapo", tag:1},
+  {n:["لابتوب + ماوس + حقيبة","Laptop + Mouse + Bag","لیپ ٹاپ + ماؤس + بیگ"], p:2399, old:2650, e:"💻", b:"HP", tag:1, d:"Core i5 · 16GB · SSD 512GB"},
+  {n:["راوتر واي فاي 6 + تركيب وإعداد","Wi-Fi 6 Router + Installation & Setup","وائی فائی 6 راؤٹر + انسٹالیشن اور سیٹ اپ"], p:299, old:360, e:"📶", b:"TP-Link", tag:1},
+ ]},
+ {id:"phones", t:["الهواتف","Phones","موبائل فونز"], items:[
+  {n:["آيفون 16 برو ماكس","iPhone 16 Pro Max","آئی فون 16 پرو میکس"], sizes:[["256GB",4999],["512GB",5899],["1TB",6799]], e:"📱", b:"Apple"},
+  {n:["آيفون 16","iPhone 16","آئی فون 16"], sizes:[["128GB",3199],["256GB",3599]], e:"📱", b:"Apple"},
+  {n:["جالكسي S25 ألترا","Galaxy S25 Ultra","گلیکسی S25 الٹرا"], sizes:[["256GB",4599],["512GB",5099]], e:"📱", b:"Samsung"},
+  {n:["جالكسي A56","Galaxy A56","گلیکسی A56"], sizes:[["128GB",1399],["256GB",1599]], e:"📱", b:"Samsung"},
+  {n:["أوبو رينو 13","OPPO Reno 13","اوپو رینو 13"], p:1699, e:"📱", b:"OPPO"},
+  {n:["فيفو V50","vivo V50","ویوو V50"], p:1599, e:"📱", b:"vivo"},
+  {n:["موتورولا إيدج 50","Motorola Edge 50","موٹورولا ایج 50"], p:1299, e:"📱", b:"Motorola"},
+ ]},
+ {id:"acc", t:["الإكسسوارات","Accessories","ایکسیسریز"], items:[
+  {n:["سماعات لاسلكية بعزل الضوضاء","Noise-Cancelling Wireless Headphones","نوائز کینسلنگ وائرلیس ہیڈفونز"], p:249, e:"🎧", b:"Sony"},
+  {n:["شاحن سريع 25 واط","25W Fast Charger","25 واٹ فاسٹ چارجر"], p:69, e:"🔌", b:"Samsung"},
+  {n:["باور بانك 20000 مللي أمبير","20000mAh Power Bank","20000mAh پاور بینک"], p:119, e:"🔋"},
+  {n:["ساعة ذكية","Smart Watch","اسمارٹ واچ"], sizes:[["40mm",699],["44mm",799]], e:"⌚", b:"Samsung"},
+  {n:["كفر حماية + لاصقة شاشة","Case + Screen Protector","کور + اسکرین پروٹیکٹر"], p:59, e:"🛡️", d:["متوفر لجميع الموديلات","Available for all models","تمام ماڈلز کے لیے دستیاب"]},
+  {n:["كيبل شحن Type-C سريع (2 متر)","Fast Type-C Charging Cable (2m)","فاسٹ ٹائپ سی چارجنگ کیبل (2 میٹر)"], p:39, e:"🔗"},
+ ]},
+ {id:"cctv", t:["كاميرات المراقبة","CCTV Cameras","سی سی ٹی وی کیمرے"], items:[
+  {n:["كاميرا داخلية واي فاي 360°","360° Indoor Wi-Fi Camera","360° انڈور وائی فائی کیمرہ"], p:139, e:"📷", b:"Tapo"},
+  {n:["كاميرا خارجية مقاومة للماء","Waterproof Outdoor Camera","واٹر پروف آؤٹ ڈور کیمرہ"], p:229, e:"📹", b:"Tapo"},
+  {n:["جرس باب ذكي بكاميرا","Smart Video Doorbell","اسمارٹ ویڈیو ڈور بیل"], p:449, e:"🔔", b:"Ring"},
+  {n:["كاميرا IP احترافية 4MP","Professional 4MP IP Camera","پروفیشنل 4MP آئی پی کیمرہ"], p:279, e:"📹", b:"VIGI"},
+  {n:["جهاز تسجيل NVR 8 قنوات","8-Channel NVR Recorder","8 چینل NVR ریکارڈر"], p:599, e:"🗄️", b:"VIGI"},
+ ]},
+ {id:"smart", t:["المنزل الذكي","Smart Home","اسمارٹ ہوم"], items:[
+  {n:["بلج ذكي واي فاي","Wi-Fi Smart Plug","وائی فائی اسمارٹ پلگ"], p:49, e:"🔌", b:"Tapo"},
+  {n:["لمبة ذكية ملونة","Smart Colour Bulb","اسمارٹ رنگین بلب"], p:45, e:"💡", b:"Tapo"},
+  {n:["قفل باب ذكي ببصمة","Fingerprint Smart Door Lock","فنگر پرنٹ اسمارٹ ڈور لاک"], p:899, e:"🔒"},
+  {n:["مكنسة روبوت ذكية","Smart Robot Vacuum","اسمارٹ روبوٹ ویکیوم"], p:1199, e:"🤖", b:"Tapo"},
+  {n:["حساسات حركة وأبواب (طقم)","Motion & Door Sensors Kit","موشن اور ڈور سینسرز کٹ"], p:199, e:"📡", b:"Tapo"},
+ ]},
+ {id:"laptops", t:["اللابتوبات","Laptops","لیپ ٹاپس"], items:[
+  {n:["ماك بوك إير M3 13 إنش","MacBook Air M3 13\"","میک بک ایئر M3 13 انچ"], sizes:[["8GB/256",3999],["16GB/512",5199]], e:"💻", b:"Apple"},
+  {n:["لابتوب HP بافيليون 15","HP Pavilion 15 Laptop","ایچ پی پویلین 15 لیپ ٹاپ"], p:2299, e:"💻", b:"HP", d:"Core i5 · 16GB · SSD 512GB"},
+  {n:["لابتوب ديل إنسبايرون 14","Dell Inspiron 14 Laptop","ڈیل انسپائرون 14 لیپ ٹاپ"], p:2499, e:"💻", b:"Dell", d:"Core i7 · 16GB · SSD 512GB"},
+  {n:["لابتوب أعمال ديل لاتيتيود","Dell Latitude Business Laptop","ڈیل لیٹیٹیوڈ بزنس لیپ ٹاپ"], p:3299, e:"💻", b:"Dell"},
+ ]},
+ {id:"gaming", t:["كمبيوترات الألعاب","Gaming PCs","گیمنگ پی سی"], items:[
+  {n:["تجميعة جيمنج","Custom Gaming PC","کسٹم گیمنگ پی سی"], sizes:[["RTX 4060",4499],["RTX 4070",6299],["RTX 4080",9499]], e:"🖥️", b:"Promage",
+   d:["تجميع حسب الطلب وضمان سنة","Built to order · 1-year warranty","آرڈر پر تیار · ایک سال وارنٹی"]},
+  {n:["لابتوب جيمنج HP أومن","HP OMEN Gaming Laptop","ایچ پی اومن گیمنگ لیپ ٹاپ"], p:5499, e:"🎮", b:"HP"},
+  {n:["شاشة جيمنج 27 إنش 165Hz","27\" 165Hz Gaming Monitor","27 انچ 165Hz گیمنگ مانیٹر"], p:899, e:"🖥️", b:"Dell"},
+  {n:["كيبورد + ماوس جيمنج RGB","RGB Gaming Keyboard + Mouse","RGB گیمنگ کی بورڈ + ماؤس"], p:199, e:"⌨️"},
+ ]},
+ {id:"office", t:["الطابعات والماسحات","Printers & Scanners","پرنٹرز اور اسکینرز"], items:[
+  {n:["طابعة ليزر أبيض وأسود","Mono Laser Printer","بلیک اینڈ وائٹ لیزر پرنٹر"], p:649, e:"🖨️", b:"HP"},
+  {n:["طابعة ملونة واي فاي 3 في 1","Wi-Fi Colour 3-in-1 Printer","وائی فائی کلر 3 اِن 1 پرنٹر"], p:499, e:"🖨️", b:"HP"},
+  {n:["ماسح ضوئي مستندات سريع","Fast Document Scanner","فاسٹ ڈاکیومنٹ اسکینر"], p:899, e:"📠"},
+  {n:["أحبار وتونر أصلية","Original Ink & Toner","اوریجنل انک اور ٹونر"], txt:["السعر حسب الموديل","Price depends on model","قیمت ماڈل کے مطابق"], e:"🧴", b:"HP"},
+ ]},
+ {id:"network", t:["الشبكات","Networking","نیٹ ورکنگ"], items:[
+  {n:["راوتر واي فاي 6","Wi-Fi 6 Router","وائی فائی 6 راؤٹر"], p:229, e:"📶", b:"TP-Link"},
+  {n:["نظام واي فاي ميش (3 قطع)","Mesh Wi-Fi System (3-pack)","میش وائی فائی سسٹم (3 یونٹ)"], p:649, e:"📶", b:"Deco"},
+  {n:["أكسس بوينت للشركات","Business Access Point","بزنس ایکسیس پوائنٹ"], p:349, e:"📡", b:"Omada"},
+  {n:["سويتش 8 منافذ جيجابت","8-Port Gigabit Switch","8 پورٹ گیگابٹ سوئچ"], p:129, e:"🔀", b:"TP-Link"},
+ ]},
+ {id:"services", t:["الخدمات","Services","سروسز"], note:["داخل العين – يرجى الحجز قبل يوم","Within Al Ain – please book one day ahead","العین کے اندر – براہ کرم ایک دن پہلے بکنگ کریں"], list:true, items:[
+  {n:["تركيب كاميرا مراقبة (للكاميرا الواحدة)","CCTV Camera Installation (per camera)","سی سی ٹی وی کیمرہ انسٹالیشن (فی کیمرہ)"], p:75},
+  {n:["زيارة فني وفحص موقع","Technician Visit & Site Survey","ٹیکنیشن وزٹ اور سائٹ معائنہ"], p:50},
+  {n:["تمديد وإعداد شبكة للمنزل","Home Network Cabling & Setup","گھر کے لیے نیٹ ورک وائرنگ اور سیٹ اپ"], txt:["حسب المساحة","Depends on area","رقبے کے مطابق"]},
+  {n:["تمديد وإعداد شبكة للمكاتب والشركات","Office & Business Network Setup","دفاتر اور کمپنیوں کے لیے نیٹ ورک سیٹ اپ"], txt:["حسب المشروع","Per project","پروجیکٹ کے مطابق"]},
+  {n:["إعداد أجهزة المنزل الذكي","Smart Home Devices Setup","اسمارٹ ہوم ڈیوائسز سیٹ اپ"], p:99},
+  {n:["نقل بيانات من هاتف قديم لجديد","Data Transfer from Old to New Phone","پرانے فون سے نئے فون میں ڈیٹا منتقلی"], p:49},
+  {n:["تثبيت ويندوز وبرامج","Windows & Software Installation","ونڈوز اور سافٹ ویئر انسٹالیشن"], p:99},
+ ]},
+];
+</script>
+<script>
+const {WHATSAPP,CALL}=CONFIG;
+const LANGS=["ar","en","ur"];
+let L=(()=>{const u=new URLSearchParams(location.search).get('lang');if(LANGS.includes(u))return u;
+  try{const s=localStorage.getItem('bn_lang');if(LANGS.includes(s))return s}catch(e){}
+  const nav=(navigator.language||'').slice(0,2);return nav==='en'?'en':nav==='ur'?'ur':'ar'})();
+const t=k=>T[L][k];
+const tr=v=>Array.isArray(v)?(v[LANGS.indexOf(L)]||v[0]):(v||'');
+
+const ICON_WA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>';
+const ICON_CALL='<svg viewBox="0 0 24 24" fill="none" stroke="#111633" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=v=>Number(v).toLocaleString('en-US');
+const $=id=>document.getElementById(id);
+const all=[];
+MENU.forEach(sec=>sec.items.forEach(it=>{it.sel=0;it.secObj=sec;all.push(it)}));
+
+function priceHtml(it,k){
+  if(it.sizes) return it.sizes.map((s,i)=>`<button class="price${i===it.sel?' sel':''}" data-k="${k}" data-i="${i}" aria-pressed="${i===it.sel}"><small dir="ltr">${esc(s[0])}</small>${fmt(s[1])} <small>${t('cur')}</small></button>`).join('');
+  if(it.txt) return `<span class="price"><small>${esc(tr(it.txt))}</small></span>`;
+  return `<span class="price">${fmt(it.p)} <small>${t('cur')}</small>${it.old?` <s>${fmt(it.old)}</s>`:''}</span>`;
+}
+const waBtn=k=>`<a class="wa" href="#" data-k="${k}">${ICON_WA}<span>${t('order')}</span></a><a class="call" href="tel:${CALL}" aria-label="${t('call')}">${ICON_CALL}</a>`;
+// البحث يشمل كل اللغات
+const searchText=it=>[...(Array.isArray(it.n)?it.n:[it.n]),it.b||''].join(' ');
+
+const menuEl=$('menu'), tabsEl=$('tabs');
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)setOn(en.target.id)})},{rootMargin:'-120px 0px -70% 0px'});
+function render(){
+  let k=0;
+  menuEl.innerHTML=MENU.map(sec=>{
+    const body=sec.items.map(it=>{const i=k++; const nm=tr(it.n), d=tr(it.d);
+      if(sec.list) return `<div class="row" data-name="${esc(searchText(it))}"><div class="nm"><h3>${esc(nm)}</h3>${d?`<p class="desc" style="margin:2px 0 0">${esc(d)}</p>`:''}<div class="prices">${priceHtml(it,i)}</div></div>${waBtn(i)}</div>`;
+      return `<article class="card" data-name="${esc(searchText(it))}"><div class="ph"><span class="em" aria-hidden="true">${it.e}</span>${it.b?`<span class="br">${esc(it.b)}</span>`:''}${it.tag?`<span class="tag">${t('offer')}</span>`:''}</div>
+        <div class="bd"><h3>${esc(nm)}</h3>${d?`<p class="desc">${esc(d)}</p>`:''}<div class="prices">${priceHtml(it,i)}</div><div class="acts">${waBtn(i)}</div></div></article>`;
+    }).join('');
+    return `<section class="sec" id="${sec.id}"><div class="sec-h"><h2>${esc(tr(sec.t))}</h2><i></i></div>${sec.note?`<p class="note">${esc(tr(sec.note))}</p>`:''}<div class="${sec.list?'list':'grid'}">${body}</div></section>`;
+  }).join('');
+  tabsEl.innerHTML=MENU.map((s,i)=>`<button class="tab${i?'':' on'}" data-id="${s.id}">${esc(tr(s.t))}</button>`).join('');
+  io.disconnect(); document.querySelectorAll('.sec').forEach(s=>io.observe(s));
+}
+
+function applyLang(l){
+  L=l; try{localStorage.setItem('bn_lang',l)}catch(e){}
+  const h=document.documentElement; h.lang=l; h.dir=l==='en'?'ltr':'rtl'; document.title=t('title');
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
+  document.querySelectorAll('[data-p]').forEach(el=>el.placeholder=t(el.dataset.p));
+  document.querySelectorAll('[data-a]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.a)));
+  $('info').innerHTML=t('info').map(s=>`<span>${esc(s)}</span>`).join('');
+  $('pTime').innerHTML=t('pickOpts').map(o=>`<option>${esc(o)}</option>`).join('');
+  $('iTime').innerHTML=t('techOpts').map(o=>`<option>${esc(o)}</option>`).join('');
+  $('langs').querySelectorAll('button').forEach(b=>{const on=b.dataset.l===l;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  $('waMain').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t('inq'))}`;
+  render(); if(q.value) filter(q.value);
+  if(cur) setType(otype), $('oName').textContent=tr(cur.n), $('oPrice').textContent=priceLine(cur);
+}
+$('langs').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.l!==L)applyLang(b.dataset.l)};
+
+menuEl.addEventListener('click',e=>{
+  const b=e.target.closest('button.price');
+  if(b){const it=all[+b.dataset.k]; it.sel=+b.dataset.i;
+    b.parentNode.querySelectorAll('button.price').forEach(x=>{const on=x===b;x.classList.toggle('sel',on);x.setAttribute('aria-pressed',on)});return;}
+  const w=e.target.closest('.wa');
+  if(w){e.preventDefault(); order(all[+w.dataset.k]);}
+});
+
+/* ===================== الطلب ===================== */
+const SHOP={lat:CONFIG.SHOP_LAT,lng:CONFIG.SHOP_LNG};
+let cur=null, qty=1, otype='', myLoc=null;
+function km(a,b){const R=6371,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dg=r(b.lng-a.lng);
+  const h=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+function unitPrice(it){if(it.sizes){const z=it.sizes[it.sel];return{label:z[0],val:+z[1]}} if(it.txt)return{label:'',val:null};return{label:'',val:+it.p}}
+function priceLine(it){const u=unitPrice(it);if(u.val==null)return tr(it.txt);const tot=u.val*qty;return (u.label?u.label+' · ':'')+(qty>1?`${qty} × ${fmt(u.val)} = ${fmt(tot)}`:fmt(tot))+' '+t('cur')}
+function order(it){
+  cur=it;qty=1;$('qVal').textContent=1;$('oErr').textContent='';
+  $('oName').textContent=tr(it.n); $('oIc').textContent=it.e||'🛠️'; $('oPrice').textContent=priceLine(it);
+  try{$('cName').value=localStorage.getItem('bn_name')||''}catch(e){}
+  setType(otype||'pickup'); $('ov').classList.remove('hide');
+}
+function setType(ty){otype=ty;
+  $('types').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t2===ty));
+  $('fPickup').classList.toggle('hide',ty!=='pickup'); $('fLoc').classList.toggle('hide',ty==='pickup'); $('fInst').classList.toggle('hide',ty!=='install');
+  $('locTip').textContent=ty==='install'?t('tipInst'):t('tipDel');
+  $('oSend').innerHTML=ICON_WA+'<span>'+esc(t('send'))+'</span>'; drawLoc();
+}
+function drawLoc(){const b=$('locBtn');
+  if(myLoc){b.classList.add('ok');b.textContent=t('locOk').replace('{d}',km(myLoc,SHOP).toFixed(1));}
+  else{b.classList.remove('ok');b.textContent=t('locShare');}}
+$('types').onclick=e=>{const b=e.target.closest('button');if(b)setType(b.dataset.t2)};
+$('qMinus').onclick=()=>{if(qty>1){qty--;$('qVal').textContent=qty;$('oPrice').textContent=priceLine(cur)}};
+$('qPlus').onclick=()=>{if(qty<50){qty++;$('qVal').textContent=qty;$('oPrice').textContent=priceLine(cur)}};
+const closeOv=()=>{$('ov').classList.add('hide');cur=null};
+$('oX').onclick=closeOv; $('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeOv()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
+$('locBtn').onclick=()=>{
+  if(!navigator.geolocation){$('oErr').textContent=t('eGeo');return}
+  $('locBtn').textContent=t('locWait');$('oErr').textContent='';
+  navigator.geolocation.getCurrentPosition(p=>{myLoc={lat:p.coords.latitude,lng:p.coords.longitude};drawLoc()},
+    err=>{drawLoc();$('oErr').textContent=err.code===1?t('ePerm'):t('eFail')},
+    {enableHighAccuracy:true,timeout:15000,maximumAge:30000});
+};
+$('oSend').onclick=()=>{
+  const it=cur, name=$('cName').value.trim(), note=$('cNote').value.trim(), addr=$('dAddr').value.trim();
+  if(otype!=='pickup'&&!myLoc&&!addr){$('oErr').textContent=t('eLoc');return}
+  try{if(name)localStorage.setItem('bn_name',name)}catch(e){}
+  let m=`${t('mHi')}\n\n${t('types')[otype]}\n\n📦 ${tr(it.n)}${it.b?` (${it.b})`:''}\n🗂️ ${t('mSec')}: ${tr(it.secObj.t)}\n🔢 ${t('mQty')}: ${qty}\n💰 ${priceLine(it)}`;
+  if(name) m+=`\n\n👤 ${t('mName')}: ${name}`;
+  if(otype==='pickup') m+=`\n⏰ ${t('mPick')}: ${$('pTime').value}`;
+  if(otype==='install') m+=`\n⏰ ${t('mTech')}: ${$('iTime').value}`;
+  if(otype!=='pickup'&&myLoc) m+=`\n📍 ${t('mLoc')}: https://maps.google.com/?q=${myLoc.lat.toFixed(6)},${myLoc.lng.toFixed(6)}`;
+  if(otype!=='pickup'&&addr) m+=`\n🏠 ${t('mAddr')}: ${addr}`;
+  if(note) m+=`\n📝 ${t('mNote')}: ${note}`;
+  if(t('mLang')) m+=`\n\n${t('mLang')}`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`,'_blank');
+  closeOv();
+};
+
+// tabs
+tabsEl.addEventListener('click',e=>{const tb=e.target.closest('.tab');if(!tb)return;
+  $(tb.dataset.id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
+function setOn(id){tabsEl.querySelectorAll('.tab').forEach(tb=>{const on=tb.dataset.id===id;if(on&&!tb.classList.contains('on'))tb.scrollIntoView({inline:'center',block:'nearest'});tb.classList.toggle('on',on)})}
+
+// search
+const sb=$('search'),q=$('q'),empty=$('empty');
+$('sbtn').onclick=()=>{sb.classList.toggle('show');if(sb.classList.contains('show'))q.focus();else{q.value='';filter('')}};
+const norm=s=>s.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
+function filter(v){v=norm(v.trim());let any=false;
+  document.querySelectorAll('.sec').forEach(sec=>{let c=0;
+    sec.querySelectorAll('[data-name]').forEach(el=>{const ok=!v||norm(el.dataset.name).includes(v);el.style.display=ok?'':'none';if(ok)c++;});
+    sec.style.display=c?'':'none';if(c)any=true;});
+  empty.style.display=any?'none':'block';}
+q.addEventListener('input',()=>{filter(q.value);window.scrollTo({top:menuEl.offsetTop-140})});
+
+applyLang(L);
+</script>
+</body>
+</html>
