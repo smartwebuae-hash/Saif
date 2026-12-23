@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>إدارة الصفحات</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<style>
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:#152426;font:16px/1.7 Alexandria,Tahoma,sans-serif}
+h1{font-size:24px;margin:0}h2{font-size:19px;margin:32px 0 10px}
+button,input,textarea{font:inherit;color:inherit}
+input:not([type=checkbox],[type=radio],[type=file]),textarea{width:100%;padding:10px 12px;border:1px solid #8b9a9c;border-radius:9px;background:#fff;min-height:46px}
+textarea{min-height:110px;resize:vertical}
+label.f{display:block;margin-bottom:14px;font-weight:500}label.f small,.hint{display:block;font-weight:400;font-size:14px;color:#4c5b5d}
+button,.b{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border:1px solid #0b5a5e;border-radius:9px;background:#fff;color:#0b5a5e;font-weight:500;cursor:pointer;text-decoration:none}
+button.p{background:#0b5a5e;color:#fff}button.x{border-color:#b3261e;color:#b3261e}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #e39a00;outline-offset:2px}
+.top{position:sticky;top:0;z-index:2;background:#0b5a5e;color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.top h1{flex:1 1 160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top button.p{background:#ffc857;color:#1b1b1b;border-color:#ffc857}
+.w{max-width:1000px;margin:auto;padding:24px 20px 60px}
+#login{max-width:400px}
+.r{display:grid;grid-template-columns:56px 1fr auto;gap:8px 14px;align-items:center;padding:14px 0;border-bottom:1px solid #d5dcdc}
+.r .th{width:56px;height:56px;border-radius:10px;object-fit:cover;display:grid;place-items:center;color:#fff;font-weight:700;font-size:24px}
+.r b{display:block}.r code{font:14px/1.5 monospace;direction:ltr;unicode-bidi:isolate;color:#4c5b5d;overflow-wrap:anywhere}
+.ac{display:flex;flex-wrap:wrap;gap:6px}
+.st{font-size:14px;color:#8a4b00}
+#edit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1500px;margin:auto}
+#form{padding:20px 20px 80px}
+#pv{position:sticky;top:70px;height:calc(100vh - 70px);width:100%;border:0;border-inline-start:1px solid #d5dcdc}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 14px}
+.th-p{display:flex;flex-wrap:wrap;gap:8px}.th-p label{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px;border:1px solid #8b9a9c;border-radius:9px;cursor:pointer}
+.th-p i{width:22px;height:22px;border-radius:50%}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}.chk input{width:20px;height:20px}
+.it{border:1px solid #c3cccc;border-radius:10px;padding:12px;margin-bottom:10px;display:grid;gap:8px}.it button{justify-self:start}
+.im{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}.im div{position:relative}.im img{width:120px;height:120px;object-fit:cover;border-radius:10px;display:block}
+.im button{position:absolute;top:4px;inset-inline-start:4px;padding:0 10px}
+.err{color:#b3261e;font-weight:500}
+#toast{position:fixed;bottom:20px;inset-inline:16px;margin:auto;width:fit-content;background:#111;color:#fff;padding:10px 20px;border-radius:10px;z-index:9}
+@media(max-width:860px){#edit{grid-template-columns:1fr}#pv{position:static;height:640px;border:0;border-top:8px solid #0b5a5e}.r{grid-template-columns:56px 1fr}.r .ac{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div id="login" class="w" hidden><h1>إدارة الصفحات</h1><p>ادخل بحساب مشرف تنوركو نفسه.</p>
+<form id="lf"><label class="f">البريد الإلكتروني<input id="em" type="email" dir="ltr" autocomplete="username" required></label>
+<label class="f">كلمة المرور<input id="pw" type="password" dir="ltr" autocomplete="current-password" required></label>
+<button class="p">دخول</button><p class="err" id="lerr" role="alert"></p></form></div>
+
+<div id="list" hidden><div class="top"><h1>إدارة الصفحات</h1><button id="homeBtn">الصفحة الرئيسية</button><button class="p" id="add">إضافة صفحة</button><button id="out">خروج</button></div>
+<div class="w"><input id="q" type="search" placeholder="ابحث بالاسم أو الرابط" aria-label="بحث"><div id="rows"></div></div></div>
+
+<div id="ed" hidden><div class="top"><h1 id="et"></h1><button class="p" id="save">حفظ</button><button id="back">رجوع</button></div>
+<div id="edit"><form id="form"></form><iframe id="pv" title="معاينة الصفحة"></iframe></div></div>
+<div id="toast" role="status" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.79.0/dist/umd/supabase.js"></script>
+<script src="shared.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),e=P.esc,B='person-images';
+let sb,pages=[],cur=null,dirty=false,slugTouched=false,busy=0,tt;
+const show=v=>['login','list','ed'].forEach(i=>$(i).hidden=i!==v);
+const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3000)};
+const people=()=>pages.filter(p=>p.slug!=='_home');
+const imgs=p=>[p.data.photo,...(p.data.gallery||[])].filter(Boolean);
+const copy=async u=>{try{await navigator.clipboard.writeText(u);toast('تم نسخ الرابط')}catch{prompt('انسخ الرابط:',u)}};
+
+async function enter(user){
+  const r=await sb.from('menu_admins').select('email').ilike('email',user.email).maybeSingle();
+  if(r.error){show('login');$('lerr').textContent='تعذّر التحقق من الصلاحية. تأكد من الإنترنت وحاول مرة أخرى.';return}
+  if(!r.data){show('login');$('lerr').textContent='هذا الحساب ليست لديه صلاحية المشرف.';return}
+  await load();
+}
+async function load(){
+  show('list');$('rows').innerHTML='<p>جارٍ التحميل…</p>';
+  const r=await sb.from('person_pages').select('*').order('sort').order('name');
+  if(r.error){const no=/PGRST205|42P01/.test(r.error.code||'');
+    $('rows').innerHTML=`<p class="err">${no?'قاعدة البيانات غير مجهزة بعد: شغّل ملف setup.sql مرة واحدة من SQL Editor في Supabase.':'تعذّر التحميل: '+e(r.error.message)}</p>`;$('add').disabled=$('homeBtn').disabled=true;return}
+  $('add').disabled=$('homeBtn').disabled=false;pages=r.data;rows();
+}
+function rows(){
+  const q=$('q').value.trim().toLowerCase(),all=people(),l=all.filter(p=>(p.name+' '+p.slug).toLowerCase().includes(q));
+  $('rows').innerHTML=l.map(p=>{const t=P.themes[p.data.theme]||P.themes.teal,u=P.url(p.data.photo);
+    return `<div class="r" data-id="${p.id}">${u?`<img class="th" src="${e(u)}" alt="">`:`<div class="th" style="background:${t[1]}">${e([...p.name][0])}</div>`}
+    <div><b>${e(p.name)}</b><code>?${e(p.slug)}</code> ${!p.published?'<span class="st">متوقفة</span>':!p.listed?'<span class="st">بالرابط فقط</span>':''}</div>
+    <div class="ac"><button data-a="edit" class="p">تعديل</button><button data-a="copy">نسخ الرابط</button><a class="b" href="${e(P.link(p.slug))}" target="_blank" rel="noopener">فتح</a><button data-a="dup">نسخة جديدة</button>${!q&&all[0]!==p?'<button data-a="up" aria-label="تقديم في الترتيب">↑</button>':''}</div></div>`}).join('')
+    ||`<p>${q?'لا توجد نتائج.':'لا توجد صفحات بعد. اضغط «إضافة صفحة» لإنشاء أول صفحة.'}</p>`;
+}
+$('q').oninput=rows;
+$('rows').onclick=async ev=>{
+  const b=ev.target.closest('[data-a]');if(!b)return;const p=pages.find(x=>x.id===b.closest('.r').dataset.id),a=b.dataset.a;
+  if(a==='edit')open(p);
+  if(a==='copy')copy(P.link(p.slug));
+  if(a==='dup')open({...structuredClone(p),id:null,slug:free(p.slug),name:p.name+' (نسخة)'},true);
+  if(a==='up'){const l=people(),i=l.indexOf(p);[l[i-1],l[i]]=[l[i],l[i-1]];$('rows').inert=true;
+    for(const [n,x] of l.entries())if(x.sort!==n+1){const r=await sb.from('person_pages').update({sort:n+1}).eq('id',x.id);if(r.error){toast('تعذّر تغيير الترتيب');break}}
+    $('rows').inert=false;load()}
+};
+const free=s=>{s=s.replace(/-\d+$/,'');let n=2;while(pages.some(p=>p.slug===s+'-'+n))n++;return s+'-'+n};
+const map={ا:'a',أ:'a',إ:'i',آ:'a',ب:'b',ت:'t',ث:'th',ج:'j',ح:'h',خ:'kh',د:'d',ذ:'dh',ر:'r',ز:'z',س:'s',ش:'sh',ص:'s',ض:'d',ط:'t',ظ:'z',ع:'a',غ:'gh',ف:'f',ق:'q',ك:'k',ل:'l',م:'m',ن:'n',ه:'h',ة:'a',و:'w',ي:'y',ى:'a',ئ:'y',ؤ:'w'};
+const names={محمد:'mohammed',أحمد:'ahmed',احمد:'ahmed',محمود:'mahmoud',علي:'ali',عمر:'omar',خالد:'khaled',سيف:'saif',حمد:'hamad',راشد:'rashed',سعيد:'saeed',حسن:'hassan',حسين:'hussein',يوسف:'yousef',إبراهيم:'ibrahim',ابراهيم:'ibrahim',عبدالله:'abdullah',عبدالرحمن:'abdulrahman',ياسين:'yassin',فاطمة:'fatima',مريم:'mariam',سارة:'sara',نورة:'noura',عائشة:'aisha'};
+const slugify=s=>[...s.toLowerCase().split(/\s+/).map(w=>names[w]||w).join(' ')].map(c=>map[c]??c).join('').replace(/[\u0621\u064b-\u065f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+
+$('add').onclick=()=>open({id:null,slug:'',name:'',published:true,listed:true,data:{theme:'teal'}});
+$('homeBtn').onclick=()=>open(structuredClone(pages.find(p=>p.slug==='_home')||{id:null,slug:'_home',name:'الصفحات الشخصية',published:true,listed:true,data:{theme:'teal'}}));
+
+function open(p,isDirty){
+  cur=structuredClone(p);dirty=!!isDirty;slugTouched=!!cur.slug;const d=cur.data,h=cur.slug==='_home';
+  $('et').textContent=h?'الصفحة الرئيسية':cur.id?cur.name:'صفحة جديدة';
+  const f=(k,l,o='',hint='')=>`<label class="f">${l}${hint?`<small>${hint}</small>`:''}<input data-k="${k}" value="${e(d[k])}" ${o}></label>`;
+  const th=`<h2>اللون</h2><div class="th-p">${Object.entries(P.themes).map(([k,t])=>`<label><input type="radio" name="th" value="${k}" ${(d.theme||'teal')===k?'checked':''}><i style="background:${t[1]}"></i>${t[0]}</label>`).join('')}</div>`;
+  $('form').innerHTML=`<label class="f">${h?'عنوان الموقع':'الاسم'}<input id="nm" value="${e(cur.name)}" maxlength="80"></label>`+(h?
+   `<label class="f">نص تعريفي<textarea data-k="about">${e(d.about)}</textarea></label>${th}`:
+   `<label class="f">الرابط<small>حروف إنجليزية صغيرة وأرقام وشرطة. ${cur.id?'إذا غيّرته سيتوقف الرابط القديم.':''}</small><input id="sl" dir="ltr" value="${e(cur.slug)}" maxlength="60" autocapitalize="none" spellcheck="false"><small id="lk" dir="ltr"></small></label>
+   ${f('role','المهنة أو الصفة','maxlength="80"')}${f('tagline','جملة تعريفية قصيرة','maxlength="200"')}
+   <h2>الصورة الشخصية</h2><div class="im" id="ph"></div><input type="file" id="phf" accept="image/*" aria-label="اختر الصورة الشخصية">${th}
+   <h2>المحتوى</h2><label class="f">نبذة<textarea data-k="about">${e(d.about)}</textarea></label>
+   <h2>الخدمات</h2><div id="services"></div><button type="button" data-add="services">إضافة خدمة</button>
+   <h2>معرض الصور</h2><div class="im" id="gl"></div><input type="file" id="glf" accept="image/*" multiple aria-label="أضف صوراً للمعرض">
+   <h2>روابط</h2><div id="links"></div><button type="button" data-add="links">إضافة رابط</button>
+   <h2>التواصل</h2><div class="two">${f('whatsapp','واتساب','dir="ltr" inputmode="tel"','مثال: +971501234567')}${f('phone','هاتف','dir="ltr" inputmode="tel"','مثال: +971501234567')}${f('email','البريد الإلكتروني','dir="ltr" type="email"')}${f('address','العنوان')}</div>${f('map','رابط الموقع على خرائط Google','dir="ltr"')}
+   <h2>الظهور</h2><label class="chk"><input type="checkbox" id="pub" ${cur.published?'checked':''}>الصفحة تعمل</label>
+   <label class="chk"><input type="checkbox" id="lst" ${cur.listed?'checked':''}>تظهر في الصفحة الرئيسية</label><p class="hint">إذا أخفيتها من الرئيسية يفتحها من يعرف رابطها فقط.</p>
+   ${cur.id?'<h2>حذف</h2><button type="button" class="x" id="del">حذف الصفحة نهائياً</button>':''}`)+'<p class="err" id="ferr" role="alert"></p>';
+  if(!h){list('services');list('links');pics();lk()}
+  show('ed');scrollTo(0,0);$('pv').src='./?preview=1';
+}
+const fields={services:[['title','اسم الخدمة'],['text','وصف مختصر أو سعر']],links:[['label','اسم الرابط'],['url','https://']]};
+function list(k){$(k).innerHTML=(cur.data[k]||[]).map((o,i)=>`<div class="it">${fields[k].map(([n,l])=>`<input data-l="${k}" data-i="${i}" data-n="${n}" value="${e(o[n])}" placeholder="${l}" aria-label="${l}" ${n==='url'?'dir="ltr"':''}>`).join('')}<button type="button" class="x" data-rm="${k}" data-i="${i}">حذف</button></div>`).join('')}
+function pics(){const c=(u,k,i)=>`<div><img src="${e(P.url(u))}" alt=""><button type="button" class="x" data-rm="${k}" data-i="${i}" aria-label="حذف الصورة">حذف</button></div>`;
+  $('ph').innerHTML=cur.data.photo?c(cur.data.photo,'photo',0):'';$('gl').innerHTML=(cur.data.gallery||[]).map((u,i)=>c(u,'gallery',i)).join('')}
+const lk=()=>$('lk').textContent=cur.slug?P.link(cur.slug):'';
+const preview=()=>{const w=$('pv').contentWindow;if(w&&cur)w.postMessage({page:{slug:cur.slug,name:cur.name||'الاسم',data:cur.data},others:people().filter(p=>p.published&&p.listed)},location.origin)};
+addEventListener('message',m=>{if(m.origin===location.origin&&m.data==='preview-ready')preview()});
+const changed=()=>{dirty=true;preview()};
+
+$('form').onsubmit=ev=>{ev.preventDefault();save()};
+$('form').oninput=ev=>{const t=ev.target,s=t.dataset;
+  if(t.type==='file')return;
+  if(t.id==='nm'){cur.name=t.value;if(!slugTouched&&$('sl')){cur.slug=$('sl').value=slugify(t.value);lk()}}
+  else if(t.id==='sl'){slugTouched=true;cur.slug=t.value.trim().toLowerCase();lk()}
+  else if(t.id==='pub')cur.published=t.checked;else if(t.id==='lst')cur.listed=t.checked;
+  else if(t.name==='th')cur.data.theme=t.value;
+  else if(s.k)cur.data[s.k]=t.value;else if(s.l)cur.data[s.l][s.i][s.n]=t.value;
+  changed()};
+$('form').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const s=b.dataset;
+  if(s.add){(cur.data[s.add]??=[]).push({});list(s.add);$(s.add).lastElementChild.querySelector('input').focus();dirty=true}
+  if(s.rm){if(s.rm==='photo')delete cur.data.photo;else cur.data[s.rm].splice(+s.i,1);fields[s.rm]?list(s.rm):pics();changed()}
+  if(b.id==='del')del()};
+$('form').onchange=async ev=>{const t=ev.target;if(t.type!=='file')return;const page=cur,files=[...t.files];t.value='';
+  busy++;$('save').disabled=true;
+  for(const f of files){toast('جارٍ رفع الصورة…');
+    try{const u=await upload(f);if(cur!==page)break;
+      if(t.id==='phf')page.data.photo=u;else(page.data.gallery??=[]).push(u);pics();changed();toast('تم رفع الصورة')}
+    catch(x){console.error(x);toast('تعذّر رفع الصورة: '+f.name)}}
+  if(!--busy)$('save').disabled=false};
+async function upload(f){
+  const u=URL.createObjectURL(f),im=new Image();
+  try{im.src=u;await im.decode();
+    const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85)),path=crypto.randomUUID()+'.jpg';
+    const r=await sb.storage.from(B).upload(path,blob,{contentType:'image/jpeg',cacheControl:'31536000'});if(r.error)throw r.error;
+    return sb.storage.from(B).getPublicUrl(path).data.publicUrl}finally{URL.revokeObjectURL(u)}
+}
+// يحذف صوراً لم تعد أي صفحة تستخدمها
+async function clean(old){const used=new Set(pages.flatMap(imgs)),gone=old.filter(u=>!used.has(u)&&u.includes('/'+B+'/')).map(u=>u.split('/'+B+'/')[1]);if(gone.length)await sb.storage.from(B).remove(gone)}
+async function save(){
+  const bad=t=>{$('ferr').textContent=t;$('ferr').scrollIntoView({block:'center'})};$('ferr').textContent='';
+  if(busy)return;
+  cur.name=cur.name.trim();if(!cur.name)return bad('اكتب الاسم أولاً.');
+  if(cur.slug!=='_home'&&!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(cur.slug))return bad('الرابط يقبل حروفاً إنجليزية صغيرة وأرقاماً وشرطة بينها فقط، مثل ahmed-ali.');
+  if(cur.slug==='preview')return bad('هذا الرابط محجوز، اختر غيره.');
+  const l=(cur.data.links||[]).find(l=>(l.url||l.label)&&!P.url(l.url));if(l)return bad('رابط غير صحيح: '+(l.label||l.url));
+  if(cur.data.map&&!P.url(cur.data.map))return bad('رابط الخريطة غير صحيح.');
+  for(const k of['whatsapp','phone'])if(cur.data[k]&&!P[k==='phone'?'tel':'wa'](cur.data[k]))return bad('رقم '+(k==='phone'?'الهاتف':'الواتساب')+' غير صحيح.');
+  const row={slug:cur.slug,name:cur.name,published:cur.published,listed:cur.listed,data:cur.data,updated_at:new Date().toISOString()};
+  $('save').disabled=true;$('form').inert=true;
+  const old=pages.find(p=>p.id===cur.id);
+  if(!cur.id)row.sort=Math.max(0,...pages.map(p=>p.sort))+1;
+  const r=await(cur.id?sb.from('person_pages').update(row).eq('id',cur.id):sb.from('person_pages').insert(row)).select().single();
+  $('save').disabled=false;$('form').inert=false;
+  if(r.error)return bad(r.error.code==='23505'?'هذا الرابط مستخدم لشخص آخر، اختر غيره.':'تعذّر الحفظ: '+r.error.message);
+  dirty=false;cur=null;await load();toast('تم الحفظ');if(old)clean(imgs(old));
+}
+async function del(){
+  if(!confirm('حذف صفحة «'+cur.name+'» نهائياً؟ سيتوقف رابطها.'))return;const old=pages.find(p=>p.id===cur.id);
+  const r=await sb.from('person_pages').delete().eq('id',cur.id).select();
+  if(r.error||!r.data.length)return toast('تعذّر الحذف');dirty=false;cur=null;await load();toast('تم الحذف');clean(imgs(old));
+}
+$('save').onclick=save;
+$('back').onclick=()=>{if(dirty&&!confirm('لديك تعديلات غير محفوظة. الخروج بدون حفظ؟'))return;dirty=false;cur=null;show('list');rows()};
+addEventListener('beforeunload',ev=>{if(dirty)ev.preventDefault()});
+$('out').onclick=async()=>{if(!confirm('سيتم تسجيل خروجك من لوحات تنوركو أيضاً على هذا الجهاز.'))return;await sb.auth.signOut({scope:'local'});pages=[];show('login')};
+$('lf').onsubmit=async ev=>{ev.preventDefault();$('lerr').textContent='';const b=ev.target.querySelector('button');b.disabled=true;
+  const r=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});b.disabled=false;
+  if(r.error){$('lerr').textContent=/Invalid/i.test(r.error.message)?'البريد أو كلمة المرور غير صحيحة.':r.error.message;return}$('pw').value='';enter(r.data.user)};
+if(!window.supabase){show('login');$('lerr').textContent='تعذّر تحميل نظام الدخول. تأكد من الإنترنت.'}
+else{sb=supabase.createClient(P.URL,P.KEY);sb.auth.getSession().then(x=>x.data.session?enter(x.data.session.user):show('login'))}
+}
+</script>
+</body>
+</html>

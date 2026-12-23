@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الصفحات الشخصية</title>
+<link rel="preconnect" href="https://iekotptltmkjmieauhqc.supabase.co" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--c:#0b5a5e;--d:#073c40;--a:#ffc857;--t:#e8f3f2;--ink:#152426}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.8 Alexandria,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.w{max-width:1160px;margin:auto;padding-inline:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 26px;border-radius:12px;border:2px solid currentColor;background:none;color:inherit;font-family:inherit;font-size:16px;font-weight:700;line-height:1.4;text-decoration:none;cursor:pointer}
+.btn.f{background:var(--a);border-color:var(--a);color:#1b1b1b}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.hero{background:var(--c);color:#fff;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:stretch;min-height:min(640px,86vh)}
+.hero .tx{align-self:center;padding-block:56px}
+.hero h1{font-size:clamp(36px,6.2vw,72px);line-height:1.25;font-weight:800;overflow-wrap:anywhere}
+.role{font-size:clamp(18px,2.2vw,24px);font-weight:500;color:var(--a);margin-top:10px}
+.tag{font-size:18px;max-width:34em;margin-top:18px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.pic{position:relative;background:var(--d);margin-block:0;min-height:320px}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic span{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(150px,26vw,300px);font-weight:800;color:var(--a);line-height:1}
+section{padding-block:clamp(44px,6vw,80px)}
+section h2{font-size:clamp(26px,3.4vw,38px);line-height:1.4;font-weight:800;margin-bottom:24px}
+.about p{font-size:19px;line-height:2;max-width:42em;white-space:pre-line}
+.sv{background:var(--t)}
+.sv .row{display:grid;grid-template-columns:1fr 1.5fr;gap:6px 32px;padding-block:20px;border-top:1px solid #0003}
+.sv h3{font-size:20px;line-height:1.6}
+.sv p{white-space:pre-line}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.lk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.lk .btn{color:var(--c);justify-content:space-between}
+.ct{background:var(--d);color:#fff}
+.ct dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;margin:0 0 30px}
+.ct dt{color:var(--a);font-size:15px}.ct dd{margin:0;font-size:19px;font-weight:500;overflow-wrap:anywhere}
+.ct .acts{margin:0}
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:32px 20px}
+.ppl a{text-decoration:none}
+.ppl .pic{aspect-ratio:4/5;min-height:0;border-radius:14px;overflow:hidden;background:var(--c)}
+.ppl .pic span{font-size:130px}
+.ppl h3{font-size:21px;margin-top:12px;line-height:1.5}.ppl p{color:#4c5b5d}
+.home{background:var(--c);color:#fff}
+.home h1{font-size:clamp(34px,5.4vw,60px);line-height:1.35;font-weight:800;max-width:16em}
+.home p{font-size:19px;margin-top:14px;max-width:38em;white-space:pre-line}
+.msg{min-height:70vh;display:grid;place-content:center;justify-items:center;text-align:center;gap:16px;padding:24px}
+.toast{position:fixed;inset-inline:0;bottom:24px;margin:auto;width:max-content;background:#111;color:#fff;padding:10px 20px;border-radius:10px}
+@media(max-width:760px){
+ .hero .w{grid-template-columns:1fr;gap:0;padding:0;min-height:0}
+ .hero .pic{order:-1;aspect-ratio:1/1;max-height:58vh;width:100%}
+ .hero .tx{padding:30px 20px 40px}
+ .hero .acts .btn{flex:1 1 140px}
+ .sv .row{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main id="app"><div class="msg" role="status">جارٍ التحميل…</div></main>
+<script src="shared.js"></script>
+<script>
+{
+const app=document.getElementById('app');
+const e=P.esc;
+const pic=(p)=>`<div class="pic">${P.url(p.data.photo)?`<img src="${e(P.url(p.data.photo))}" alt="${e(p.name)}">`:`<span aria-hidden="true">${e([...p.name.trim()][0]||'')}</span>`}</div>`;
+const theme=k=>{const t=P.themes[k]||P.themes.teal;return `--c:${t[1]};--d:${t[2]};--a:${t[3]};--t:${t[4]}`};
+const ext='target="_blank" rel="noopener"';
+let cur=null;
+
+function person(p){
+  cur=p;const d=p.data||(p.data={});
+  document.title=p.name+(d.role?' | '+d.role:'');
+  document.documentElement.style.cssText=theme(d.theme);
+  const wa=P.wa(d.whatsapp),tel=P.tel(d.phone),mail=/^[^\s@]+@[^\s@]+$/.test(d.email||'')?d.email:'',map=P.url(d.map);
+  const sv=(d.services||[]).filter(s=>s.title||s.text),im=(d.gallery||[]).map(P.url).filter(Boolean),
+        lk=(d.links||[]).filter(l=>P.url(l.url));
+  const main=(wa?`<a class="btn f" href="https://wa.me/${wa}" ${ext}>واتساب</a>`:'')+(tel?`<a class="btn${wa?'':' f'}" href="tel:${tel}">اتصال</a>`:'');
+  const info=[tel&&['الهاتف',`<a href="tel:${tel}" dir="ltr">${e(d.phone)}</a>`],mail&&['البريد الإلكتروني',`<a href="mailto:${e(mail)}" dir="ltr">${e(mail)}</a>`],
+    (d.address||map)&&['العنوان',map?`<a href="${e(map)}" ${ext}>${e(d.address||'افتح الموقع على الخريطة')}</a>`:e(d.address)]].filter(Boolean);
+  app.innerHTML=`<header class="hero"><div class="w"><div class="tx"><h1>${e(p.name)}</h1>
+    ${d.role?`<p class="role">${e(d.role)}</p>`:''}${d.tagline?`<p class="tag">${e(d.tagline)}</p>`:''}
+    <div class="acts">${main}<button class="btn" data-share>مشاركة</button></div></div>${pic(p)}</div></header>`
+  +(d.about?`<section class="about"><div class="w"><h2>نبذة</h2><p>${e(d.about)}</p></div></section>`:'')
+  +(sv.length?`<section class="sv"><div class="w"><h2>الخدمات</h2>${sv.map(s=>`<div class="row"><h3>${e(s.title)}</h3><p>${e(s.text)}</p></div>`).join('')}</div></section>`:'')
+  +(im.length?`<section><div class="w"><h2>معرض الصور</h2><div class="gal">${im.map((u,i)=>`<a href="${e(u)}" ${ext}><img loading="lazy" src="${e(u)}" alt="صورة ${i+1}"></a>`).join('')}</div></div></section>`:'')
+  +(lk.length?`<section><div class="w"><h2>روابط</h2><div class="lk">${lk.map(l=>`<a class="btn" href="${e(P.url(l.url))}" ${ext}><span>${e(l.label||l.url)}</span><span aria-hidden="true">←</span></a>`).join('')}</div></div></section>`:'')
+  +(info.length||main?`<section class="ct"><div class="w"><h2>تواصل</h2>${info.length?`<dl>${info.map(i=>`<div><dt>${i[0]}</dt><dd>${i[1]}</dd></div>`).join('')}</dl>`:''}
+    <div class="acts">${main}${tel||mail||wa?'<button class="btn" data-vcf>حفظ جهة الاتصال</button>':''}</div></div></section>`:'');
+}
+function home(rows){
+  const h=rows.find(r=>r.slug==='_home'),d=h?h.data:{},ps=rows.filter(r=>r.slug!=='_home');
+  const title=h?h.name:'الصفحات الشخصية';
+  document.title=title;document.documentElement.style.cssText=theme(d.theme);
+  app.innerHTML=`<header class="home"><section><div class="w"><h1>${e(title)}</h1>${d.about?`<p>${e(d.about)}</p>`:''}</div></section></header>
+  <section><div class="w">${ps.length?`<div class="ppl">${ps.map(p=>`<a href="?${p.slug}" style="${theme(p.data.theme)}">${pic(p)}<h3>${e(p.name)}</h3>${p.data.role?`<p>${e(p.data.role)}</p>`:''}</a>`).join('')}</div>`:'<p>لا توجد صفحات معروضة بعد.</p>'}</div></section>`;
+}
+const msg=(t,b)=>app.innerHTML=`<div class="msg"><h2>${t}</h2>${b}</div>`;
+
+app.addEventListener('click',async ev=>{
+  if(ev.target.closest('[data-share]')){
+    const url=P.link(cur.slug);
+    if(navigator.share){try{await navigator.share({title:cur.name,url})}catch{}return}
+    try{await navigator.clipboard.writeText(url);toast('تم نسخ الرابط')}catch{prompt('انسخ الرابط:',url)}
+  }
+  if(ev.target.closest('[data-vcf]')){
+    const d=cur.data,v=s=>String(s||'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/[,;]/g,'\\$&');
+    const wa=P.wa(d.whatsapp),t=['BEGIN:VCARD','VERSION:3.0','FN:'+v(cur.name),'N:;'+v(cur.name)+';;;',d.role&&'TITLE:'+v(d.role),d.phone&&'TEL;TYPE=CELL:'+P.tel(d.phone),
+      wa&&'+'+wa!==P.tel(d.phone)&&'TEL;TYPE=CELL:+'+wa,d.email&&'EMAIL:'+v(d.email),'URL:'+P.link(cur.slug),'END:VCARD'].filter(Boolean).join('\r\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/vcard'}));a.download=cur.slug+'.vcf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  }
+});
+function toast(t){const x=document.createElement('div');x.className='toast';x.setAttribute('role','status');x.textContent=t;document.body.append(x);setTimeout(()=>x.remove(),1800)}
+
+async function api(path,body){
+  const r=await fetch(P.URL+'/rest/v1/'+path,{method:body?'POST':'GET',headers:{apikey:P.KEY,'Content-Type':'application/json'},body:body&&JSON.stringify(body)});
+  if(!r.ok)throw Error(r.status);return r.json();
+}
+async function start(){
+  const q=new URLSearchParams(location.search);
+  if(q.has('preview')&&parent!==window){
+    addEventListener('message',m=>{if(m.origin===location.origin&&m.data&&m.data.page){const y=scrollY,p=m.data.page;p.slug==='_home'?home([p,...m.data.others]):person(p);scrollTo({top:y,behavior:'instant'})}});
+    parent.postMessage('preview-ready',location.origin);return;
+  }
+  // الرابط ?ahmed (وقد تضيف تطبيقات التواصل =&fbclid=… بعده)
+  const first=[...q.entries()][0],slug=first&&!first[1]?first[0].toLowerCase():'';
+  try{
+    if(slug){const r=await api('rpc/get_person_page',{p_slug:slug});if(r[0]&&slug!=='_home')person(r[0]);else msg('هذه الصفحة غير موجودة','<p>تأكد من الرابط، أو اطلبه من صاحبه مرة أخرى.</p>')}
+    else home(await api('person_pages?select=slug,name,data&published=is.true&listed=is.true&order=sort,name'));
+  }catch(x){console.error(x);msg('تعذّر تحميل الصفحة','<p>تأكد من اتصالك بالإنترنت.</p><button class="btn" onclick="location.reload()">إعادة المحاولة</button>')}
+}
+start();
+}
+</script>
+</body>
+</html>
